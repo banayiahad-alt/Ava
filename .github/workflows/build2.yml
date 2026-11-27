@@ -14,6 +14,7 @@ jobs:
           unzip -o *.zip
           sed -i 's/id = "org.jetbrains.kotlin"/id = "org.jetbrains.kotlin.android"/g' AVAMusicPlayer/gradle/libs.versions.toml
           sed -i 's/2.0.21-1.0.28/2.0.21-1.0.27/g' AVAMusicPlayer/gradle/libs.versions.toml
+          python3 -c 'p="AVAMusicPlayer/app/src/main/java/com/avamusic/player/presentation/screens/NowPlayingScreen.kt"; s=open(p,encoding="utf-8").read().replace("یافت نشد.\nدر صورت","یافت نشد.\\nدر صورت"); open(p,"w",encoding="utf-8").write(s)'
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
