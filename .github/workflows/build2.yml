@@ -1,0 +1,29 @@
+name: Build AVA APK
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip project
+        run: |
+          unzip -o *.zip
+          sed -i 's/id = "org.jetbrains.kotlin"/id = "org.jetbrains.kotlin.android"/g' AVAMusicPlayer/gradle/libs.versions.toml
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+      - name: Build Debug APK
+        working-directory: AVAMusicPlayer
+        run: gradle assembleDebug --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AVA-Music-Player-APK
+          path: AVAMusicPlayer/app/build/outputs/apk/debug/app-debug.apk
